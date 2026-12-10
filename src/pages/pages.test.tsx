@@ -29,6 +29,15 @@ describe("landing page", () => {
     const hrefs = screen.getAllByRole("link").map((a) => a.getAttribute("href"));
     expect(hrefs).toContain("/certifications");
   });
+
+  it("offers a working focus timer and the build diagram", () => {
+    renderAt(<HomePage />);
+    expect(screen.getByRole("button", { name: /start focus|resume/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Reset" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: /how a page on this site reaches your browser/i }),
+    ).toBeInTheDocument();
+  });
 });
 
 describe("certifications index", () => {
