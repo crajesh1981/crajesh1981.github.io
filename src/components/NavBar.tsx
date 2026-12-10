@@ -138,14 +138,6 @@ export function NavBar() {
         </nav>
 
         <div className="ml-auto flex shrink-0 items-center gap-2">
-          <a
-            href="https://docs.anthropic.com"
-            target="_blank"
-            rel="noreferrer"
-            className="ui hidden text-[12.5px] text-muted no-underline hover:text-accent sm:block"
-          >
-            Anthropic docs
-          </a>
           <ThemeToggle />
         </div>
       </div>
