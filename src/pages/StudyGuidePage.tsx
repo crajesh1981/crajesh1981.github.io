@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Page } from "../components/Layout";
 import { Card, PageHeader, ProgressBar, Tag } from "../components/ui";
 import { useCert } from "../lib/hooks";
+import { lessonHref } from "../lib/lessons";
 import { useCertProgress } from "../lib/useProgress";
 
 export function StudyGuidePage() {
@@ -51,7 +52,7 @@ export function StudyGuidePage() {
                       return (
                         <li key={o.id}>
                           <Link
-                            to={`${cert.route}/study/${domain.id}#obj-${o.id.replace(".", "-")}`}
+                            to={lessonHref(cert, domain.id, o)}
                             className="group flex items-start gap-2.5 rounded px-1.5 py-1 no-underline transition-colors hover:bg-surface-2"
                           >
                             <span

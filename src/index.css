@@ -176,3 +176,287 @@ pre.code-block {
     color: #000;
   }
 }
+
+/* ------------------------------------------------------------------ *
+ * Lesson document — a faithful reproduction of the reference lesson
+ * page: warm paper, Literata headings over IBM Plex Sans, one purple
+ * accent, a hairline rail, and no cards or shadows anywhere.
+ * ------------------------------------------------------------------ */
+.lesson-doc {
+  --ls-bg: #f8f7f6;
+  --ls-ink: #211a23;
+  --ls-body: #3c323e;
+  --ls-muted: #5f5661;
+  --ls-rule: #ded8de;
+  --ls-accent: #56205b;
+  --ls-accent-soft: #f7edf7;
+  --ls-code-bg: #eeecee;
+  --ls-code-fg: #56205b;
+  --ls-surface: #ffffff;
+  background: var(--ls-bg);
+  color: var(--ls-ink);
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+html.dark .lesson-doc {
+  --ls-bg: #19141a;
+  --ls-ink: #f4f0f4;
+  --ls-body: #e6e0e6;
+  --ls-muted: #a99cab;
+  --ls-rule: #413842;
+  --ls-accent: #d9b3de;
+  --ls-accent-soft: #2b2130;
+  --ls-code-bg: #2b262c;
+  --ls-code-fg: #f1c6f1;
+  --ls-surface: #211b22;
+}
+
+.lesson-doc h1,
+.lesson-doc h2,
+.lesson-doc h3 {
+  font-family: "Literata", Georgia, Cambria, serif;
+  color: var(--ls-ink);
+}
+
+.lesson-doc h1 {
+  font-size: 36px;
+  line-height: 45px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.lesson-doc h2 {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  margin: 0 0 16px;
+}
+
+.lesson-doc h3 {
+  font-size: 20px;
+  line-height: 32px;
+  font-weight: 600;
+  margin: 32px 0 12px;
+}
+
+.lesson-doc p,
+.lesson-doc li {
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--ls-body);
+}
+
+.lesson-doc p {
+  margin-bottom: 20px;
+}
+
+.lesson-doc ul {
+  list-style: disc;
+  padding-left: 22px;
+  margin: 0 0 20px;
+  display: grid;
+  gap: 8px;
+}
+
+.lesson-doc code {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 13.6px;
+  line-height: 23.8px;
+  color: var(--ls-code-fg);
+  background: var(--ls-code-bg);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.lesson-doc pre {
+  background: var(--ls-code-bg);
+  border-radius: 8px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin-bottom: 24px;
+}
+
+.lesson-doc pre code {
+  background: none;
+  padding: 0;
+  font-size: 13px;
+  line-height: 22px;
+  white-space: pre;
+}
+
+.lesson-doc table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.lesson-doc th {
+  font-family: "Literata", Georgia, serif;
+  font-weight: 600;
+  font-size: 14px;
+  text-align: left;
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--ls-rule);
+}
+
+.lesson-doc td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--ls-rule);
+  vertical-align: top;
+  color: var(--ls-body);
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.lesson-doc a {
+  color: var(--ls-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lesson-section {
+  scroll-margin-top: 112px;
+}
+
+.lesson-section + .lesson-section {
+  margin-top: 56px;
+}
+
+.lesson-rule {
+  border: 0;
+  border-top: 1px solid var(--ls-rule);
+}
+
+.lesson-crumb {
+  font-size: 13px;
+  color: var(--ls-muted);
+}
+
+.lesson-crumb a {
+  color: var(--ls-muted);
+  text-decoration: none;
+}
+
+.lesson-crumb a:hover {
+  color: var(--ls-accent);
+  text-decoration: underline;
+}
+
+.lesson-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--ls-accent-soft);
+  color: var(--ls-accent);
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.lesson-deck {
+  margin-top: 12px;
+  font-size: 20px;
+  line-height: 30px;
+  color: var(--ls-muted);
+}
+
+.lesson-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--ls-rule);
+  background: var(--ls-surface);
+  color: var(--ls-muted);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none;
+  transition: border-color 120ms ease, color 120ms ease;
+}
+
+.lesson-btn:hover {
+  border-color: var(--ls-accent);
+  color: var(--ls-accent);
+}
+
+.lesson-btn-on {
+  border-color: var(--ls-accent);
+  color: var(--ls-accent);
+  background: var(--ls-accent-soft);
+}
+
+.lesson-rail-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--ls-muted);
+  margin-bottom: 10px;
+}
+
+.lesson-toc {
+  display: grid;
+  gap: 2px;
+  border-left: 1px solid var(--ls-rule);
+}
+
+.lesson-toc a {
+  display: block;
+  padding: 5px 0 5px 14px;
+  margin-left: -1px;
+  border-left: 2px solid transparent;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ls-muted);
+  text-decoration: none;
+}
+
+.lesson-toc a:hover {
+  color: var(--ls-ink);
+}
+
+.lesson-toc a.is-active {
+  color: var(--ls-accent);
+  border-left-color: var(--ls-accent);
+  font-weight: 500;
+}
+
+.lesson-toc-plain {
+  border-left: 0;
+}
+
+.lesson-toc-plain a {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.lesson-note {
+  font-size: 13px;
+  line-height: 22px;
+  color: var(--ls-muted);
+}
+
+.lesson-traps li::marker {
+  color: var(--ls-accent);
+}
+
+@media (max-width: 640px) {
+  .lesson-doc h1 {
+    font-size: 30px;
+    line-height: 38px;
+  }
+  .lesson-deck {
+    font-size: 18px;
+    line-height: 27px;
+  }
+  .lesson-doc h2 {
+    font-size: 21px;
+    line-height: 29px;
+  }
+}

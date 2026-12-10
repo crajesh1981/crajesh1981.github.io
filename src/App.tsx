@@ -8,6 +8,7 @@ import { CheatSheetPage } from "./pages/CheatSheetPage";
 import { DomainPage } from "./pages/DomainPage";
 import { FlashcardsPage } from "./pages/FlashcardsPage";
 import { HomePage } from "./pages/HomePage";
+import { LessonPage } from "./pages/LessonPage";
 import { MockExamPage } from "./pages/MockExamPage";
 import { ProgressPage } from "./pages/ProgressPage";
 import { QuizPage } from "./pages/QuizPage";
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="blueprint" element={<BlueprintPage />} />
           <Route path="study" element={<StudyGuidePage />} />
           <Route path="study/:domainId" element={<DomainPage />} />
+          <Route path="learn/:domainSlug/:lessonSlug" element={<LessonPage />} />
           <Route path="cheatsheet" element={<CheatSheetPage />} />
           <Route path="quiz" element={<QuizPage />} />
           <Route path="mock" element={<MockExamPage />} />

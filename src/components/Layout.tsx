@@ -1,4 +1,4 @@
-import { NavLink, Outlet, useParams } from "react-router-dom";
+import { NavLink, Outlet, useLocation, useParams } from "react-router-dom";
 import { certById } from "../data/certifications";
 import { Footer, NavBar } from "./NavBar";
 import { EmptyState } from "./ui";
@@ -30,6 +30,7 @@ export function Layout() {
 export function CertLayout() {
   const { certId = "" } = useParams();
   const cert = certById(certId);
+  const location = useLocation();
 
   if (!cert) {
     return (
@@ -51,20 +52,24 @@ export function CertLayout() {
             {cert.code}
           </span>
           <nav aria-label={`${cert.code} sections`} className="flex items-center gap-0.5 py-2">
-            {tabs.map((tab) => (
-              <NavLink
-                key={tab.label}
-                to={tab.to ? `${cert.route}/${tab.to}` : cert.route}
-                end={tab.end}
-                className={({ isActive }) =>
-                  `ui whitespace-nowrap rounded-md px-2.5 py-1.5 text-[12.8px] no-underline transition-colors ${
-                    isActive ? "bg-accent-soft text-accent" : "text-muted hover:bg-surface-2 hover:text-ink"
-                  }`
-                }
-              >
-                {tab.label}
-              </NavLink>
-            ))}
+            {tabs.map((tab) => {
+              const href = tab.to ? `${cert.route}/${tab.to}` : cert.route;
+              // Lesson pages live under /learn but belong to the Study guide tab.
+              const lessonRoute = tab.to === "study" && location.pathname.startsWith(`${cert.route}/learn`);
+              const active = tab.end ? location.pathname === href : location.pathname === href || lessonRoute;
+              return (
+                <NavLink
+                  key={tab.label}
+                  to={href}
+                  end={tab.end}
+                  className={`ui whitespace-nowrap rounded-md px-2.5 py-1.5 text-[12.8px] no-underline transition-colors ${
+                    active ? "bg-accent-soft text-accent" : "text-muted hover:bg-surface-2 hover:text-ink"
+                  }`}
+                >
+                  {tab.label}
+                </NavLink>
+              );
+            })}
           </nav>
         </div>
       </div>
