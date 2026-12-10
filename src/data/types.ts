@@ -151,6 +151,12 @@ export interface Certification {
   code: string;
   name: string;
   issuer: string;
+  /**
+   * Credential family the nav groups under, e.g. "Claude". Several
+   * certifications share a family (CCAR-F, CCAO-F, ...) and are listed as
+   * items beneath one heading, so the menu never becomes a flat wall of exams.
+   */
+  family: string;
   tagline: string;
   status: "live" | "planned";
   /** Base hash route, e.g. "/c/ccar-f". */

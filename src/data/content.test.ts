@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { certifications } from "./certifications";
+import { certifications, certificationsByFamily } from "./certifications";
 import { DIFFICULTY_ORDER } from "../lib/exam";
 
 const ccar = certifications.find((c) => c.id === "ccar-f")!;
@@ -9,6 +9,22 @@ describe("certification registry", () => {
     expect(ccar).toBeDefined();
     expect(ccar.status).toBe("live");
     expect(ccar.route).toBe("/c/ccar-f");
+  });
+
+  it("gives every certification a non-empty credential family", () => {
+    for (const cert of certifications) {
+      expect(cert.family.trim().length, `${cert.id} family`).toBeGreaterThan(0);
+    }
+  });
+
+  it("groups certifications under their family with CCAR-F listed under Claude", () => {
+    const families = certificationsByFamily();
+    expect(families.map((f) => f.family)).toContain("Claude");
+    const claude = families.find((f) => f.family === "Claude")!;
+    expect(claude.items.map((c) => c.code)).toContain("CCAR-F");
+    // Every registry entry appears exactly once across the groups.
+    const grouped = families.flatMap((f) => f.items.map((c) => c.id));
+    expect(grouped.sort()).toEqual(certifications.map((c) => c.id).sort());
   });
 
   it("has unique certification ids and routes", () => {

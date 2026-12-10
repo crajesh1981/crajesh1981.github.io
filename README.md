@@ -48,7 +48,14 @@ npm run build
 1. Create `src/data/<cert-id>/` exporting the shapes in `src/data/types.ts`
    (`domains`, `exam`, `scenarios`, `notes`, `questions`, `antiPatterns`,
    `cheatSheet`).
-2. Append one object to the array in `src/data/certifications.ts`.
+2. Append one object to the array in `src/data/certifications.ts`, including its
+   `family` (e.g. `"Claude"`).
+
+The nav dropdown and the `/certifications` index both group by `family`, so a
+second Claude exam appears as another row under the existing **Claude** heading
+rather than reshaping the menu. The landing page (`/`) stays certification-free
+by design: no credential is named there, and `src/pages/pages.test.tsx` fails the
+build if one reappears.
 
 The nav dropdown, hub cards, routes (`/c/<cert-id>/…`), quiz filters, and
 progress tracking all derive from that registry. `src/data/content.test.ts`

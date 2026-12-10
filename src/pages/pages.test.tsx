@@ -11,9 +11,17 @@ describe("landing page", () => {
     renderAt(<HomePage />);
     const text = document.body.textContent ?? "";
     expect(text).not.toMatch(/CCAR-F/);
-    expect(text).not.toMatch(/Claude Certified Architect/);
-    expect(text).not.toMatch(/170 questions/);
+    expect(text).not.toMatch(/Claude/);
     expect(text).not.toMatch(/Anthropic/);
+    expect(text).not.toMatch(/170 questions/);
+  });
+
+  it("renders no study-material copy (it is a personal landing, not a sales page)", () => {
+    renderAt(<HomePage />);
+    const text = (document.body.textContent ?? "").toLowerCase();
+    expect(text).not.toMatch(/domain weighting/);
+    expect(text).not.toMatch(/practice question/);
+    expect(text).not.toMatch(/mock exam/);
   });
 
   it("routes the reader to the certification index", () => {

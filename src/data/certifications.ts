@@ -17,6 +17,7 @@ export const certifications: Certification[] = [
     code: "CCAR-F",
     name: "Claude Certified Architect — Foundations",
     issuer: "Anthropic",
+    family: "Claude",
     tagline:
       "Architect production-grade Claude systems: agentic loops, multi-agent orchestration, tool design, Claude Code configuration, prompt engineering, and context management.",
     status: "live",
@@ -37,3 +38,24 @@ export const certById = (id: string): Certification | undefined =>
 
 export const liveCertifications = (): Certification[] =>
   certifications.filter((c) => c.status === "live").sort((a, b) => a.order - b.order);
+
+export interface CertFamily {
+  family: string;
+  items: Certification[];
+}
+
+/**
+ * Group the registry into credential families, preserving registry order.
+ * The nav renders one heading per family with its certifications as items, so
+ * adding a second Claude exam only appends a row — it does not restructure
+ * the menu.
+ */
+export function certificationsByFamily(): CertFamily[] {
+  const groups: CertFamily[] = [];
+  for (const cert of [...certifications].sort((a, b) => a.order - b.order)) {
+    const existing = groups.find((g) => g.family === cert.family);
+    if (existing) existing.items.push(cert);
+    else groups.push({ family: cert.family, items: [cert] });
+  }
+  return groups;
+}

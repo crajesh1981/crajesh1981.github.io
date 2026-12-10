@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { certifications } from "../data/certifications";
+import { certificationsByFamily } from "../data/certifications";
 import { ThemeToggle } from "./Theme";
 
 function Caret({ open }: { open: boolean }) {
@@ -59,17 +59,21 @@ export function NavBar() {
             aria-hidden="true"
             className="flex h-7 w-7 items-center justify-center rounded border border-rule bg-surface font-serif text-[15px] font-semibold text-accent"
           >
-            C
+            R
           </span>
           <span className="flex flex-col leading-none">
-            <span className="ui text-[13.5px] font-semibold tracking-[-0.01em] text-ink">Certifications</span>
-            <span className="eyebrow mt-1 !text-[9px] !tracking-[0.18em]">Study hub</span>
+            <span className="ui whitespace-nowrap text-[13.5px] font-semibold tracking-[-0.01em] text-ink">Rajesh</span>
+            <span className="eyebrow mt-1 whitespace-nowrap !text-[9px] !tracking-[0.18em]">Personal site</span>
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="ml-4 flex items-center gap-1">
-          <NavLink to="/" end className={navLinkClass}>
-            Hub
+        <nav aria-label="Primary" className="ml-2 flex min-w-0 items-center gap-1 sm:ml-4">
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) => `${navLinkClass({ isActive })} hidden sm:block`}
+          >
+            Home
           </NavLink>
 
           <div className="relative" ref={wrapRef}>
@@ -92,26 +96,36 @@ export function NavBar() {
                 id="cert-menu"
                 role="menu"
                 aria-label="Certifications"
-                className="absolute left-0 top-[calc(100%+8px)] w-[340px] rounded-card border border-rule bg-surface p-1.5"
+                className="fixed inset-x-4 top-[3.7rem] rounded-card border border-rule bg-surface p-2 md:absolute md:inset-x-auto md:left-0 md:top-[calc(100%+8px)] md:w-[364px]"
               >
-                {certifications.map((cert) => (
-                  <Link
-                    key={cert.id}
-                    to={cert.route}
-                    role="menuitem"
-                    className="block rounded-md px-3 py-2.5 no-underline transition-colors hover:bg-surface-2"
+                {certificationsByFamily().map((group, gi) => (
+                  <div
+                    key={group.family}
+                    role="group"
+                    aria-label={group.family}
+                    className={gi > 0 ? "mt-1 border-t border-rule pt-1" : ""}
                   >
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="ui text-[13px] font-semibold text-ink">{cert.code}</span>
-                      <span className="ui text-[10.5px] uppercase tracking-[0.1em] text-muted">
-                        {cert.status === "live" ? "Live" : "Planned"}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-[12.5px] leading-snug text-muted">{cert.name}</p>
-                    <p className="ui mt-1.5 text-[10.5px] text-muted">
-                      {cert.domains.length} domains · {cert.questions.length} questions
-                    </p>
-                  </Link>
+                    <p className="eyebrow px-3 pb-1.5 pt-1.5 !text-[9.5px] !tracking-[0.16em]">{group.family}</p>
+                    {group.items.map((cert) => (
+                      <Link
+                        key={cert.id}
+                        to={cert.route}
+                        role="menuitem"
+                        className="block rounded-md px-3 py-2.5 no-underline transition-colors hover:bg-surface-2"
+                      >
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="ui text-[13px] font-semibold text-ink">{cert.code}</span>
+                          <span className="ui text-[10.5px] uppercase tracking-[0.1em] text-muted">
+                            {cert.status === "live" ? "Live" : "Planned"}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-[12.5px] leading-snug text-muted">{cert.name}</p>
+                        <p className="ui mt-1.5 text-[10.5px] text-muted">
+                          {cert.domains.length} domains · {cert.questions.length} questions
+                        </p>
+                      </Link>
+                    ))}
+                  </div>
                 ))}
                 <div className="mt-1 border-t border-rule px-3 py-2">
                   <Link to="/certifications" className="ui text-[11.5px] text-muted no-underline hover:text-accent">
@@ -123,7 +137,7 @@ export function NavBar() {
           </div>
         </nav>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-2">
           <a
             href="https://docs.anthropic.com"
             target="_blank"
