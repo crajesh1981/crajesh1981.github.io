@@ -114,7 +114,7 @@ export function NavBar() {
                   </Link>
                 ))}
                 <div className="mt-1 border-t border-rule px-3 py-2">
-                  <Link to="/" className="ui text-[11.5px] text-muted no-underline hover:text-accent">
+                  <Link to="/certifications" className="ui text-[11.5px] text-muted no-underline hover:text-accent">
                     All certifications →
                   </Link>
                 </div>
@@ -144,11 +144,9 @@ export function Footer() {
     <footer className="mt-20 border-t border-rule">
       <div className="mx-auto flex max-w-page flex-col gap-2 px-5 py-8 text-[12px] text-muted sm:flex-row sm:items-center sm:justify-between">
         <p className="ui">
-          Personal study hub · progress stored locally in your browser · not affiliated with Anthropic
+          Personal study hub · progress stored locally in your browser · not affiliated with any certification body
         </p>
-        <p className="ui">
-          CCAR-F is Anthropic&apos;s first technical credential. Exam facts follow the public exam guide.
-        </p>
+        <p className="ui">Exam facts follow each issuer&apos;s public exam guide · questions are original practice content</p>
       </div>
     </footer>
   );

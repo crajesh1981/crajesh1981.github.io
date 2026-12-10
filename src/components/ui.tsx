@@ -142,7 +142,7 @@ export function PageHeader({
     <header className="border-b border-rule pb-8 pt-10">
       {eyebrow ? <p className="eyebrow mb-3">{eyebrow}</p> : null}
       <h1 className="font-serif text-[clamp(1.9rem,3.6vw,2.9rem)] font-semibold leading-[1.12] tracking-[-0.015em]">{title}</h1>
-      {lede ? <p className="mt-4 max-w-prose2 text-[16.5px] leading-[1.72] text-muted">{lede}</p> : null}
+      {lede ? <p className="mt-4 max-w-prose2 text-pretty text-[16.5px] leading-[1.72] text-muted">{lede}</p> : null}
       {children ? <div className="mt-6">{children}</div> : null}
     </header>
   );

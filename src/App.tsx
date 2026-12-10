@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { CertLayout, Layout } from "./components/Layout";
 import { AntiPatternsPage } from "./pages/AntiPatternsPage";
 import { BlueprintPage } from "./pages/BlueprintPage";
+import { CertificationsPage } from "./pages/CertificationsPage";
 import { CertOverview } from "./pages/CertOverview";
 import { CheatSheetPage } from "./pages/CheatSheetPage";
 import { DomainPage } from "./pages/DomainPage";
@@ -17,6 +18,7 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
+        <Route path="certifications" element={<CertificationsPage />} />
         <Route path="c/:certId" element={<CertLayout />}>
           <Route index element={<CertOverview />} />
           <Route path="blueprint" element={<BlueprintPage />} />
